@@ -14,7 +14,7 @@ var services = builder.Services;
 services.Configure<FChatConfig>(builder.Configuration.GetSection("FChat"));
 
 services.AddHttpClient();
-services.AddSingleton<IDataPathProvider, DataPathProvider>();
+services.AddSingleton<IDataPathProvider>(new DataPathProvider(builder.Configuration["DataPath"]));
 services.AddSingleton<IFileOperations, FileRepository>();
 services.AddSingleton<IChatTranscriptLogger, ChatTranscriptLogger>();
 services.AddSingleton<IGloryholeProfileRepository, GloryholeProfileRepository>();

@@ -1,0 +1,27 @@
+# Runs a published OAABot release as your own user, without sudo. Copy to ~/.config/systemd/user/, then run
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now oaabot
+#
+# To keep it running while you're logged out and start it on boot, run this once:
+#   sudo loginctl enable-linger $USER
+#
+# ~/oaabot/ holds:
+#   OAABot              the release, the only file an update replaces
+#   appsettings.json    settings and credentials
+#   Data/               everything the bot remembers
+
+[Unit]
+Description=OAABot
+StartLimitIntervalSec=0
+
+[Service]
+# appsettings.json is read from the working directory, and DataPath is relative to it.
+WorkingDirectory=%h/oaabot
+ExecStart=%h/oaabot/OAABot
+Environment=DataPath=Data
+# The bot shuts itself down after repeated failed reconnects, so always bring it back.
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=default.target

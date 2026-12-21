@@ -11,6 +11,8 @@
       <ProjectReference Include="..\Application\Application.csproj" />
       <None Update="appsettings.json">
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <!-- Holds real credentials, so it must never end up in a release. -->
+          <CopyToPublishDirectory>Never</CopyToPublishDirectory>
       </None>
       <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
     </ItemGroup>

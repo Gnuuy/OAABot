@@ -9,13 +9,19 @@ public sealed class DataPathProvider : IDataPathProvider
 {
     public string DataRoot { get; }
 
-    public DataPathProvider()
+    /// <param name="configuredPath">
+    /// Where the Data directory lives, for a published release. Left empty in development, where it is the Data
+    /// folder next to the solution file.
+    /// </param>
+    public DataPathProvider(string? configuredPath = null)
     {
-        DataRoot = ResolveDataRoot();
+        DataRoot = string.IsNullOrWhiteSpace(configuredPath)
+            ? FindSolutionDataRoot()
+            : Path.GetFullPath(configuredPath);
         Directory.CreateDirectory(DataRoot);
     }
 
-    private static string ResolveDataRoot()
+    private static string FindSolutionDataRoot()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
 
@@ -27,7 +33,7 @@ public sealed class DataPathProvider : IDataPathProvider
         if (directory is null)
         {
             throw new InvalidOperationException(
-                "Could not locate the solution root (no .sln file found in any parent directory) to resolve the Data directory.");
+                "Could not locate the solution root (no .sln file found in any parent directory) to resolve the Data directory. Set DataPath when running a published release.");
         }
 
         return Path.Combine(directory.FullName, "Data");
